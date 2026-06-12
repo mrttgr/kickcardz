@@ -285,9 +285,9 @@
   <div class="nav-tabs">
     <button class="tab-btn active" onclick="showPage('home')">🏪 Shop</button>
     <button class="tab-btn" onclick="showPage('collection')">🃏 Sammlung</button>
-    <button class="tab-btn" onclick="showPage('nations')">🌍 Teams</button>
-    <button class="tab-btn" onclick="showPage('matches')">⚽ Matches</button>
-    <button class="tab-btn" onclick="showPage('market')">💱 Markt</button>
+    <button class="tab-btn" onclick="showPage('nations')">🌍 Nationen</button>
+    <button class="tab-btn" onclick="showPage('matches')">⚽ Spiele</button>
+    <button class="tab-btn" onclick="showPage('market')">💱 Marktplatz</button>
   </div>
   <div class="coins-badge" onclick="showCoinShop()" style="cursor:pointer" title="Coins kaufen">
     🪙 <span id="coinDisplay">500</span> <span style="font-size:.7rem;opacity:.7">+</span>
@@ -300,7 +300,7 @@
 <div id="page-home" class="page active">
   <div class="hero">
     <h1>KickCardz — WM 2026</h1>
-    <p>181 Spieler aus 7 Nationen · Limitierte Seriennummern · Match Packs · Offizieller Sammlerwert</p>
+    <p>831 Spieler · 48 Nationen · Limitierte Seriennummern · Offizielle Sammelkarten</p>
   </div>
 
   <div class="pack-grid">
@@ -339,7 +339,7 @@
   </div>
 
   <div style="text-align:center;color:var(--text2);font-size:.75rem;margin-bottom:32px">
-    💡 Täglich +100 Coins · Loot-Box-Wahrscheinlichkeiten: Standard 50% · Selten 30% · Episch 15% · Legendär 5%
+    💡 Täglich +100 Münzen gratis · Wahrscheinlichkeiten: Standard 50% · Selten 30% · Episch 15% · Legendär 5%
   </div>
 
   <div class="section-title">⭐ Legendäre Karten</div>
@@ -347,7 +347,11 @@
 
   <div class="section-title" style="margin-top:32px">📊 Deine Sammlung</div>
   <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
-  <p id="progressText" style="color:var(--text2);font-size:.75rem;text-align:center;margin-bottom:8px">0 / 181 Spieler gesammelt</p>
+  <p id="progressText" style="color:var(--text2);font-size:.75rem;text-align:center;margin-bottom:8px">0 / 831 Spieler gesammelt</p>
+
+  <!-- Alle 48 Nationen Schnellauswahl -->
+  <div class="section-title" style="margin-top:32px">🌍 Alle 48 Nationen</div>
+  <div id="allNationsGrid" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px"></div>
 </div>
 
 <!-- ===== COLLECTION ===== -->
@@ -415,7 +419,7 @@
 <div id="page-market" class="page">
   <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:14px;color:var(--text)">💱 Marktplatz</h2>
   <div class="market-banner">
-    🔒 <strong>Echtheit & Wert</strong> — Jede Karte trägt eine einzigartige Seriennummer (z.B. <strong>#0042/1000</strong>). Legendäre Karten sind limitiert auf 100–300 Stück.<br>
+    🔒 <strong>Echtheit & Sammlerwert</strong> — Jede Karte trägt eine einzigartige Seriennummer (z.B. <strong>#0042/1000</strong>). Legendäre Karten sind auf 100–300 Stück limitiert.<br>
     💰 Preise: Standard 🪙80 · Selten 🪙250 · Episch 🪙600 · Legendär 🪙1.200
   </div>
   <div class="filters">
@@ -434,11 +438,24 @@
     <p id="modalSub">Deine neuen Karten!</p>
     <div id="revealCards" class="reveal-cards"></div>
     <div class="modal-actions">
-      <button class="modal-btn primary" onclick="keepCards()">✅ Behalten</button>
+      <button class="modal-btn primary" onclick="keepCards()">✅ Alle behalten</button>
       <button class="modal-btn secondary" onclick="closePack()">✕ Schließen</button>
     </div>
   </div>
 </div>
+
+<!-- FOOTER -->
+<footer style="background:var(--surface);border-top:1px solid var(--border);padding:24px 20px;text-align:center;margin-top:40px">
+  <div style="font-size:1.1rem;font-weight:800;background:linear-gradient(90deg,#D4940A,#FF6B35);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px">⚽ KickCardz</div>
+  <p style="color:var(--text2);font-size:.78rem;margin-bottom:6px">Digitale WM 2026 Sammelkarten — Alle 48 Nationen · 831 Spieler</p>
+  <p style="color:var(--text2);font-size:.72rem;margin-bottom:6px">
+    Spielerfotos: Wikimedia Commons (CC-BY-SA) · Spielerdaten: öffentlich zugängliche Quellen
+  </p>
+  <p style="color:var(--text2);font-size:.72rem;margin-bottom:6px">
+    KickCardz ist kein offizielles FIFA-Produkt und steht in keiner Verbindung zur FIFA.
+  </p>
+  <p style="color:#aaa;font-size:.7rem">© 2026 KickCardz · <a href="mailto:kontakt@kickcardz.com" style="color:var(--gold);text-decoration:none">kontakt@kickcardz.com</a> · Alle Rechte vorbehalten</p>
+</footer>
 
 <script src="players.js"></script>
 <script src="players_extra.js"></script>
@@ -755,6 +772,25 @@ function renderFeatured(){
   }).join('');
 }
 
+// ===================== ALLE NATIONEN GRID =====================
+function renderAllNations(){
+  const grid = document.getElementById('allNationsGrid');
+  if(!grid) return;
+  const nations = Object.entries(typeof WM_SQUADS!=='undefined'?WM_SQUADS:{})
+    .sort((a,b)=>a[0].localeCompare(b[0]));
+  grid.innerHTML = nations.map(([name,data])=>`
+    <button onclick="showPage('nations');setTimeout(()=>showNation('${name}'),100)"
+      style="background:var(--surface);border:1px solid var(--border);border-radius:10px;
+      padding:7px 12px;cursor:pointer;font-size:.82rem;display:flex;align-items:center;gap:6px;
+      color:var(--text);transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.05)"
+      onmouseover="this.style.borderColor='#D4940A';this.style.color='#D4940A'"
+      onmouseout="this.style.borderColor='';this.style.color=''">
+      ${data.flag} ${name}
+      <span style="font-size:.65rem;color:var(--text2)">(${data.players.length})</span>
+    </button>
+  `).join('');
+}
+
 // ===================== PAGE NAV =====================
 function showPage(name){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -781,13 +817,13 @@ function checkDaily(){
 // ===================== INIT =====================
 document.addEventListener('DOMContentLoaded',()=>{
   save();renderFeatured();renderCollection();checkDaily();
+  // Nationen-Grid auf Startseite
+  setTimeout(renderAllNations, 100);
   document.getElementById('packModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closePack();});
-  // Handle ?page= shortcuts (PWA shortcuts)
   const urlPage = new URLSearchParams(location.search).get('page');
   if(urlPage) showPage(urlPage);
-  // Register Service Worker
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('/sw.js').then(r=>console.log('SW registered',r.scope)).catch(e=>console.log('SW error',e));
+    navigator.serviceWorker.register('/sw.js').catch(()=>{});
   }
 });
 </script>
