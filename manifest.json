@@ -1,0 +1,23 @@
+{
+  "name": "KickCardz — WM 2026 Trading Cards",
+  "short_name": "KickCardz",
+  "description": "Sammle alle 1248 WM 2026 Spieler als digitale Trading Cards!",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EEF1F8",
+  "theme_color": "#0f3460",
+  "lang": "de",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "screenshots": [
+    { "src": "/icons/screenshot1.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow" }
+  ],
+  "categories": ["games", "sports", "entertainment"],
+  "shortcuts": [
+    { "name": "Match Packs", "url": "/?page=matches", "description": "Aktuelle WM-Spiele" },
+    { "name": "Meine Sammlung", "url": "/?page=collection", "description": "Deine Karten" }
+  ]
+}
