@@ -278,9 +278,40 @@
     .phase-header{font-size:.8rem;font-weight:800;color:var(--text2);text-transform:uppercase;
       letter-spacing:1px;margin:16px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--border)}
 
+    /* ===== FOOTER ===== */
+    footer{background:#1a1a2e;color:rgba(255,255,255,.5);text-align:center;
+      padding:24px 16px;font-size:.75rem;margin-top:48px;line-height:1.8}
+    footer strong{color:rgba(255,255,255,.8)}
+    footer a{color:#D4940A;text-decoration:none}
+
+    /* ===== NATIONEN DROPDOWN ===== */
+    .nations-dropdown{background:var(--surface);border:1px solid var(--border);
+      border-radius:12px;padding:12px 16px;margin-bottom:20px;
+      box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .nations-dropdown select{width:100%;padding:10px 12px;border:1px solid var(--border);
+      border-radius:8px;font-size:.9rem;color:var(--text);background:var(--surface2);
+      cursor:pointer;outline:none;appearance:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236B7280' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+    .nations-dropdown label{font-size:.8rem;font-weight:700;color:var(--text2);
+      display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+
+    /* ===== NATION KARTEN ===== */
+    .all-nations-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));
+      gap:8px;margin-bottom:24px}
+    .nation-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+      padding:10px;text-align:center;cursor:pointer;transition:.2s;
+      box-shadow:0 1px 4px rgba(0,0,0,.04)}
+    .nation-card:hover{border-color:var(--gold);background:linear-gradient(135deg,#fff8e1,#fff3c4);
+      transform:translateY(-2px)}
+    .nation-card .nc-flag{font-size:1.8rem;display:block;margin-bottom:4px}
+    .nation-card .nc-name{font-size:.72rem;font-weight:700;color:var(--text)}
+    .nation-card .nc-group{font-size:.62rem;color:var(--text2)}
+
     @media(max-width:700px){
       .match-lineup-wrap{grid-template-columns:1fr}
       .lineup-divider{flex-direction:row;padding-top:0;justify-content:center}
+      .all-nations-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
     }
   </style>
 </head>
@@ -362,12 +393,30 @@
   <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
   <p id="progressText" style="color:var(--text2);font-size:.75rem;text-align:center;margin-bottom:20px">0 / 831 Spieler gesammelt</p>
 
-  <!-- ALLE 48 NATIONEN -->
+  <!-- ALLE 48 NATIONEN DROPDOWN + GRID -->
   <div class="section-title">🌍 Alle 48 WM-Nationen</div>
-  <div id="allNationsGrid" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"></div>
-  <p style="color:var(--text2);font-size:.75rem;margin-bottom:32px">→ Klicke auf eine Nation um den kompletten Kader zu sehen</p>
+  <div class="nations-dropdown">
+    <label>⚡ Schnellauswahl — Nation direkt anspringen:</label>
+    <select onchange="if(this.value){showPage('nations');setTimeout(()=>showNation(this.value),100)}">
+      <option value="">— Nation auswählen —</option>
+    </select>
+  </div>
+  <div id="allNationsGrid" class="all-nations-grid"></div>
+  <p style="color:var(--text2);font-size:.75rem;margin-bottom:8px;text-align:center">
+    Tippe auf eine Nation um alle 26 Spieler zu sehen
+  </p>
 </div>
-</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>⚽ KickCardz</strong> — Digitale Sammelkarten zur FIFA WM 2026<br>
+  Alle Spielerdaten dienen ausschließlich Informationszwecken.<br>
+  Fotos: <a href="https://commons.wikimedia.org" target="_blank">Wikimedia Commons</a> (CC-Lizenz)<br>
+  KickCardz steht in keiner Verbindung mit der FIFA oder nationalen Fußballverbänden.<br><br>
+  © 2026 KickCardz · <a href="mailto:info@kickcardz.com">info@kickcardz.com</a> ·
+  <a href="#">Datenschutz</a> · <a href="#">Impressum</a> ·
+  <a href="#">AGB</a>
+</footer>
 
 <!-- ===== SAMMLUNG ===== -->
 <div id="page-collection" class="page">
@@ -801,26 +850,48 @@ function renderFeatured(){
   }).join('');
 }
 
-// ===================== ALLE NATIONEN GRID =====================
+// ===================== ALLE NATIONEN GRID + DROPDOWN =====================
 function renderAllNations(){
   const grid = document.getElementById('allNationsGrid');
-  if(!grid) return;
-  const nations = Object.entries(typeof WM_SQUADS!=='undefined'?WM_SQUADS:{})
-    .sort((a,b)=>a[0].localeCompare(b[0]));
+  const sel  = document.querySelector('.nations-dropdown select');
+  if(!grid || typeof WM_SQUADS==='undefined') return;
+
+  const nations = Object.entries(WM_SQUADS).sort((a,b)=>a[0].localeCompare(b[0]));
+
+  // Karten-Grid
   grid.innerHTML = nations.map(([name,data])=>`
-    <button onclick="showPage('nations');setTimeout(()=>showNation('${name}'),100)"
-      style="background:var(--surface);border:1px solid var(--border);border-radius:10px;
-      padding:7px 12px;cursor:pointer;font-size:.82rem;display:flex;align-items:center;gap:6px;
-      color:var(--text);transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.05)"
-      onmouseover="this.style.borderColor='#D4940A';this.style.color='#D4940A'"
-      onmouseout="this.style.borderColor='';this.style.color=''">
-      ${data.flag} ${name}
-      <span style="font-size:.65rem;color:var(--text2)">(${data.players.length})</span>
-    </button>
+    <div class="nation-card" onclick="showPage('nations');setTimeout(()=>showNation('${name}'),100)">
+      <span class="nc-flag">${data.flag}</span>
+      <div class="nc-name">${name}</div>
+      <div class="nc-group">Gr. ${data.group} · ${data.players.length} Spieler</div>
+    </div>
   `).join('');
+
+  // Dropdown befüllen
+  if(sel){
+    const groups = {};
+    nations.forEach(([n,d])=>{
+      const g = 'Gruppe '+d.group;
+      if(!groups[g]) groups[g]=[];
+      groups[g].push([n,d]);
+    });
+    sel.innerHTML = '<option value="">— Nation auswählen —</option>' +
+      Object.entries(groups).sort().map(([g,items])=>
+        `<optgroup label="${g}">${items.map(([n,d])=>`<option value="${n}">${d.flag} ${n}</option>`).join('')}</optgroup>`
+      ).join('');
+  }
 }
 
-// ===================== PAGE NAV =====================
+// Markt: "Kaufen" → "Karte kaufen"
+function buyCard(pid,price){
+  if(coins<price){toast(`❌ Zu wenig Coins! (${price}🪙 benötigt)`);return;}
+  const pl=ALL_PLAYERS.find(p=>p.id===pid);if(!pl)return;
+  coins-=price;
+  const card={...pl,instanceId:Date.now()+Math.random(),serial:Math.floor(Math.random()*pl.serial_max)+1};
+  collection.push(card);
+  save();renderCollection();renderMarket();
+  toast(`✅ ${pl.name} für 🪙${price} erworben!`);
+}
 function showPage(name){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
