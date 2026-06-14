@@ -4,7 +4,7 @@
 const STRIPE_KEY = 'pk_live_51ThaJnJtsdRMOKx6eKGZA1vxMls1hSBWLLRpaay0GcgLrPztgfQhtZkZ6YF88gikUoXDGxFtCLgfelghcLhkbeQZ00Z21OmEcJ';
 
 // ⬇️ Hier nach Worker-Deploy deine URL eintragen:
-const API_BASE = 'https://kickcardz-api.DEIN-NAME.workers.dev';
+const API_BASE = 'https://kickcardz-api.mroettger82.workers.dev';
 const COIN_PACKAGES = [
   { id: 'coins_500',   coins: 500,   price_eur: 0.99, price_cents: 99,   label: 'Starter',  emoji: '⚽', popular: false },
   { id: 'coins_1200',  coins: 1200,  price_eur: 1.99, price_cents: 199,  label: 'Fan',      emoji: '🌟', popular: false },
