@@ -43,13 +43,20 @@
     .page.active{display:block}
 
     /* HERO */
-    .hero{text-align:center;padding:36px 20px 28px;
-      background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);
-      margin:-20px -20px 28px;border-radius:0 0 28px 28px;
-      box-shadow:0 6px 24px rgba(0,0,0,.18)}
-    .hero h1{font-size:clamp(1.6rem,4vw,2.8rem);font-weight:900;margin-bottom:8px;
-      background:linear-gradient(135deg,#FFD700,#FF8C00,#FF6B35);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-    .hero p{color:rgba(255,255,255,.55);font-size:.9rem;margin-bottom:24px}
+    .hero{text-align:center;padding:40px 20px 32px;
+      background:linear-gradient(135deg,#0a0a1a 0%,#0f3460 50%,#16213e 100%);
+      margin:-20px -20px 28px;border-radius:0 0 32px 32px;
+      box-shadow:0 8px 32px rgba(0,0,0,.2);position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+      background:radial-gradient(circle at 60% 40%,rgba(212,148,10,.08) 0%,transparent 60%);
+      pointer-events:none}
+    .hero-badge{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+      color:rgba(255,255,255,.8);font-size:.75rem;font-weight:700;padding:4px 14px;
+      border-radius:20px;margin-bottom:12px;letter-spacing:.5px}
+    .hero h1{font-size:clamp(2rem,6vw,3.5rem);font-weight:900;margin-bottom:10px;
+      background:linear-gradient(135deg,#FFD700 0%,#FF8C00 50%,#FF6B35 100%);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px}
+    .hero p{color:rgba(255,255,255,.6);font-size:.9rem;margin-bottom:0;line-height:1.6}
 
     /* PACK GRID */
     .pack-grid{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
@@ -299,62 +306,70 @@
 <!-- ===== HOME ===== -->
 <div id="page-home" class="page active">
   <div class="hero">
-    <h1>KickCardz — WM 2026</h1>
-    <p>831 Spieler · 48 Nationen · Limitierte Seriennummern · Offizielle Sammelkarten</p>
+    <div class="hero-badge">⚽ WM 2026 · Nordamerika</div>
+    <h1>KickCardz</h1>
+    <p>Die offiziellen digitalen Sammelkarten zur Fußball-WM 2026<br>
+    <strong style="color:rgba(255,255,255,.8)">831 Spieler · 48 Nationen · Limitierte Seriennummern</strong></p>
   </div>
 
+  <!-- PACKS -->
+  <div class="section-title" style="margin-top:0">🎁 Packs öffnen</div>
   <div class="pack-grid">
     <div class="pack free" onclick="openPack('starter')">
       <span class="pack-emoji">📦</span>
-      <h3>Starter Pack</h3>
-      <p>3 zufällige Karten<br>Einmalig gratis!</p>
+      <h3>Starter</h3>
+      <p>3 Karten · Einmalig gratis</p>
       <div class="pack-price">GRATIS</div>
     </div>
     <div class="pack premium" onclick="openPack('premium')">
       <span class="pack-emoji">⭐</span>
-      <h3>Premium Pack</h3>
-      <p>5 Karten<br>mind. 1 Rare</p>
+      <h3>Premium</h3>
+      <p>5 Karten · mind. 1 Selten</p>
       <div class="pack-price">🪙 200</div>
     </div>
     <div class="pack ultimate" onclick="openPack('ultimate')">
       <div class="ribbon">TOP</div>
       <span class="pack-emoji">🔥</span>
-      <h3>Ultimate Pack</h3>
-      <p>7 Karten<br>mind. 1 Epic/Legend</p>
+      <h3>Ultimate</h3>
+      <p>7 Karten · mind. 1 Episch</p>
       <div class="pack-price">🪙 500</div>
     </div>
     <div class="pack premium" onclick="openPack('nation')">
       <span class="pack-emoji">🌍</span>
-      <h3>Nations Pack</h3>
-      <p>5 Karten<br>1 Nation komplett</p>
+      <h3>Nationen</h3>
+      <p>5 Karten · 1 Nation</p>
       <div class="pack-price">🪙 300</div>
     </div>
     <div class="pack ultimate" onclick="showPage('matches')">
       <div class="ribbon">LIVE</div>
       <span class="pack-emoji">⚽</span>
       <h3>Match Pack</h3>
-      <p>22 Spieler<br>1 Spiel komplett</p>
+      <p>22 Spieler · 1 Spiel</p>
       <div class="pack-price">🪙 150</div>
     </div>
   </div>
 
-  <div style="text-align:center;color:var(--text2);font-size:.75rem;margin-bottom:32px">
+  <div style="text-align:center;color:var(--text2);font-size:.75rem;margin-bottom:28px;background:var(--surface2);border-radius:10px;padding:10px;border:1px solid var(--border)">
     💡 Täglich +100 Münzen gratis · Wahrscheinlichkeiten: Standard 50% · Selten 30% · Episch 15% · Legendär 5%
   </div>
 
-  <div class="section-title">⭐ Legendäre Karten</div>
+  <!-- LEGENDÄRE KARTEN -->
+  <div class="section-title">🌟 Legendäre Spieler</div>
   <div id="featuredCards" class="cards-grid" style="justify-content:center"></div>
 
+  <!-- SAMMLUNG FORTSCHRITT -->
   <div class="section-title" style="margin-top:32px">📊 Deine Sammlung</div>
   <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
-  <p id="progressText" style="color:var(--text2);font-size:.75rem;text-align:center;margin-bottom:8px">0 / 831 Spieler gesammelt</p>
+  <p id="progressText" style="color:var(--text2);font-size:.75rem;text-align:center;margin-bottom:20px">0 / 831 Spieler gesammelt</p>
 
-  <!-- Alle 48 Nationen Schnellauswahl -->
-  <div class="section-title" style="margin-top:32px">🌍 Alle 48 Nationen</div>
-  <div id="allNationsGrid" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px"></div>
+  <!-- ALLE 48 NATIONEN -->
+  <div class="section-title">🌍 Alle 48 WM-Nationen</div>
+  <div id="allNationsGrid" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"></div>
+  <p style="color:var(--text2);font-size:.75rem;margin-bottom:32px">→ Klicke auf eine Nation um den kompletten Kader zu sehen</p>
+</div>
 </div>
 
-<!-- ===== COLLECTION ===== -->
+<!-- ===== SAMMLUNG ===== -->
 <div id="page-collection" class="page">
 <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:4px;color:var(--text)">🃏 Meine Sammlung</h2>
 <p style="color:var(--text2);margin-bottom:14px;font-size:.8rem">Klicke auf eine Karte zum Umdrehen · <span id="collCount">0</span> Karten</p>
@@ -445,16 +460,30 @@
 </div>
 
 <!-- FOOTER -->
-<footer style="background:var(--surface);border-top:1px solid var(--border);padding:24px 20px;text-align:center;margin-top:40px">
-  <div style="font-size:1.1rem;font-weight:800;background:linear-gradient(90deg,#D4940A,#FF6B35);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px">⚽ KickCardz</div>
-  <p style="color:var(--text2);font-size:.78rem;margin-bottom:6px">Digitale WM 2026 Sammelkarten — Alle 48 Nationen · 831 Spieler</p>
-  <p style="color:var(--text2);font-size:.72rem;margin-bottom:6px">
-    Spielerfotos: Wikimedia Commons (CC-BY-SA) · Spielerdaten: öffentlich zugängliche Quellen
-  </p>
-  <p style="color:var(--text2);font-size:.72rem;margin-bottom:6px">
-    KickCardz ist kein offizielles FIFA-Produkt und steht in keiner Verbindung zur FIFA.
-  </p>
-  <p style="color:#aaa;font-size:.7rem">© 2026 KickCardz · <a href="mailto:kontakt@kickcardz.com" style="color:var(--gold);text-decoration:none">kontakt@kickcardz.com</a> · Alle Rechte vorbehalten</p>
+<footer style="background:linear-gradient(135deg,#0a0a1a,#0f3460);color:rgba(255,255,255,.7);padding:32px 20px;text-align:center;margin-top:48px">
+  <div style="max-width:600px;margin:0 auto">
+    <div style="font-size:1.8rem;font-weight:900;background:linear-gradient(90deg,#FFD700,#FF8C00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px">⚽ KickCardz</div>
+    <p style="font-size:.85rem;margin-bottom:16px;color:rgba(255,255,255,.6)">Die digitale Sammelkarten-App zur FIFA Fußball-Weltmeisterschaft 2026™</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:.78rem;margin-bottom:16px">
+      <span>🌍 48 Nationen</span>
+      <span>👤 831 Spieler</span>
+      <span>🃏 Limitierte Editionen</span>
+      <span>📱 PWA-App</span>
+    </div>
+    <div style="height:1px;background:rgba(255,255,255,.1);margin:16px 0"></div>
+    <p style="font-size:.72rem;color:rgba(255,255,255,.4);margin-bottom:6px">
+      Spielerfotos: Wikimedia Commons (CC-BY-SA) · Spielerdaten: öffentlich zugängliche Quellen
+    </p>
+    <p style="font-size:.72rem;color:rgba(255,255,255,.4);margin-bottom:6px">
+      KickCardz ist kein offizielles FIFA-Produkt und steht in keiner Verbindung zur FIFA, der DFB oder anderen Verbänden.
+    </p>
+    <p style="font-size:.75rem;color:rgba(255,255,255,.5);margin-top:12px">
+      © 2026 KickCardz · Alle Rechte vorbehalten ·
+      <a href="mailto:kontakt@kickcardz.com" style="color:#D4940A;text-decoration:none">kontakt@kickcardz.com</a> ·
+      <a href="#" style="color:rgba(255,255,255,.4);text-decoration:none;font-size:.7rem">Datenschutz</a> ·
+      <a href="#" style="color:rgba(255,255,255,.4);text-decoration:none;font-size:.7rem">Impressum</a>
+    </p>
+  </div>
 </footer>
 
 <script src="players.js"></script>
@@ -567,9 +596,9 @@ function renderCard(c, clickable=true){
         ${photoEl(c,false)}
         ${c.photo?'':'<div class="card-gradient"></div><div class="card-name-overlay"><div class="cno-name">'+c.name+'</div><div class="cno-sub">'+c.pos+' · '+c.flag+' '+c.country+'</div></div>'}
         <div class="card-stats">
-          <div class="stat"><div class="stat-v" style="color:${rc.color}">${c.rating}</div><div class="stat-l">RTG</div></div>
-          <div class="stat"><div class="stat-v">${c.age}</div><div class="stat-l">ALT</div></div>
-          <div class="stat"><div class="stat-v">${c.caps}</div><div class="stat-l">CAPS</div></div>
+          <div class="stat"><div class="stat-v" style="color:${rc.color}">${c.rating}</div><div class="stat-l">WERT</div></div>
+          <div class="stat"><div class="stat-v">${c.age}</div><div class="stat-l">ALTER</div></div>
+          <div class="stat"><div class="stat-v">${c.caps}</div><div class="stat-l">SPIELE</div></div>
         </div>
         <div class="card-footer">
           <span class="rarity-badge rb-${r}">${rc.label}</span>
